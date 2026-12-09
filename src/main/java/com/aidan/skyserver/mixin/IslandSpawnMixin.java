@@ -30,6 +30,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  *
  * 5.18b: the two End Expedition worlds refuse every spawn-rule check as well.
  * 5.20: and the Sunken Monument world.
+ * 5.28: and the Stormreach and Siege worlds.
  */
 @Mixin(SpawnPlacements.class)
 public class IslandSpawnMixin {
@@ -38,6 +39,7 @@ public class IslandSpawnMixin {
                                                         RandomSource random, CallbackInfoReturnable<Boolean> cir) {
         if (Expedition.isExpedition(level.getLevel()) || com.aidan.skyserver.expedition.EndExpedition.isEnd(level.getLevel()) // 5.18b: both End worlds too
                 || com.aidan.skyserver.expedition.SunkenMonument.isSunken(level.getLevel()) // 5.20: the Sunken Monument
+                || com.aidan.skyserver.expedition.Stormreach.isStorm(level.getLevel()) || com.aidan.skyserver.expedition.Siege.isSiege(level.getLevel()) // 5.28
                 || ((reason == EntitySpawnReason.NATURAL || reason == EntitySpawnReason.CHUNK_GENERATION) && Islands.isIsland(level.getLevel()))) {
             cir.setReturnValue(false);
         }

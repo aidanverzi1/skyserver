@@ -44,7 +44,7 @@ import java.util.function.Function;
  *                 a bonus (25%: 3 more Void Fragments and a dragon's breath), a Swift Sneak III or Soul Speed III book (20%).
  *  Bosses       - (waves 10, 20, 30...) Void Fragments, a bonus (50%: 5 more Void Fragments and 2 dragon's breath). The FIRST Ender Dragon a player beats
  *                 gives the Dragon Egg and Dragon Head (one per player, ever). Every other boss kill gives dragon's
- *                 breath, an Elytra chance (5% at wave 10, 10% at 20, 20% from 30) and a Wind Burst III book chance;
+ *                 breath (5.28: no Elytra any more - Stormreach only) and a Wind Burst III book chance;
  *                 bosses from wave 20 on also give one random armour trim, guaranteed.
  *  Every 10th wave cleared - $1,000 for each player, paid on the spot.
  *  Wave 30 cleared - the Voidwalker Pearl (a reusable ender pearl, 64 throws), once per player.
@@ -70,16 +70,17 @@ public final class EndRewards {
     /** 5.19: the old echo shard chances, now a bonus: {chance %, extra Void Fragments, dragon's breath}. */
     static final int MINI_BONUS_CHANCE = 25, MINI_BONUS_FRAGMENTS = 3, MINI_BONUS_BREATH = 1, MINI_BOOK_CHANCE = 20;
     static final int BOSS_BONUS_CHANCE = 50, BOSS_BONUS_FRAGMENTS = 5, BOSS_BONUS_BREATH = 2, BOSS_WIND_BURST_CHANCE = 15;
-    /** Boss: Elytra chance (%) at wave 10, 20, and 30 and later. */
-    static final int[] ELYTRA_CHANCE = {5, 10, 20};
+    /** Boss: Elytra chance (%) at wave 10, 20, and 30 and later. 5.28: not used any more (elytra = Stormreach only). */
+    static final int[] ELYTRA_CHANCE = {0, 0, 0};
     /** Guards: chorus flower and mob head chances (%), Void Gust wind charge / breeze rod chances (%). */
     static final int CHORUS_CHANCE = 5, HEAD_CHANCE = 1, WIND_CHARGE_CHANCE = 30, BREEZE_ROD_CHANCE = 10;
 
     /** 5.19: Silence and Ward are Ancient City trims now (AncientCity). */
     /** 5.20: Tide moved to the Sunken Monument's vault (no longer from End bosses or the Void Shop). */
-    static final String[] TRIMS = {"bolt", "coast", "dune", "eye", "flow", "host", "raiser", "rib", "sentry",
-            "shaper", "snout", "spire", "vex", "wayfinder", "wild"};
-    static final Set<String> RARE_TRIMS = Set.of("bolt", "eye", "flow", "spire", "vex");
+    /** 5.28: Flow and Bolt moved to Stormreach, Sentry and Vex to the Hollowmere Siege. */
+    static final String[] TRIMS = {"coast", "dune", "eye", "host", "raiser", "rib",
+            "shaper", "snout", "spire", "wayfinder", "wild"};
+    static final Set<String> RARE_TRIMS = Set.of("eye", "spire");
     static final int TRIM_PRICE = 100, RARE_TRIM_PRICE = 140;
     /** 5.18b Void Shop prices. */
     static final int PEARL_PRICE = 15, HEAD_PRICE = 75;
@@ -217,12 +218,7 @@ public final class EndRewards {
                 continue;
             }
             give(p, new ItemStack(Items.DRAGON_BREATH, 2 + RNG.nextInt(3)));
-            int ec = ELYTRA_CHANCE[Math.min(ELYTRA_CHANCE.length - 1, Math.max(0, wave / 10 - 1))];
-            if (roll(ec)) {
-                give(p, new ItemStack(Items.ELYTRA));
-                for (ServerPlayer all : server.getPlayerList().getPlayers())
-                    Lobby.msg(all, "§d" + p.getName().getString() + " found an §lElytra §don the End Expedition (wave " + wave + ")!");
-            }
+            // 5.28: no more elytra here - Stormreach is the only place they come from.
             if (roll(BOSS_WIND_BURST_CHANCE)) give(p, book(server, Enchantments.WIND_BURST, 3));
             if (wave >= 20) give(p, trim(TRIMS[RNG.nextInt(TRIMS.length)]));
         }
@@ -455,7 +451,7 @@ public final class EndRewards {
             o.add(new Offer(9 + i, "§f" + nice + " Armor Trim", price, 0, s -> trim(t), item(t + "_armor_trim_smithing_template")));
         }
         // Row 4
-        o.add(new Offer(28, "§dElytra", 150, 0, s -> new ItemStack(Items.ELYTRA), Items.ELYTRA));
+        // 5.28: the Elytra left the Void Shop (Stormreach is the only place to get one).
         o.add(new Offer(29, "§bRecovery Charm", 0, CHARM_ECHO_SHARDS, s -> charm(), Items.RECOVERY_COMPASS));
         o.add(new Offer(30, "§d16 Ender Pearls", PEARL_PRICE, 0, s -> new ItemStack(Items.ENDER_PEARL, 16), Items.ENDER_PEARL));
         o.add(new Offer(31, "§54 Dragon's Breath", 15, 0, s -> new ItemStack(Items.DRAGON_BREATH, 4), Items.DRAGON_BREATH));

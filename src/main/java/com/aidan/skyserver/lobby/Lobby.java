@@ -123,7 +123,8 @@ public final class Lobby {
         return com.aidan.skyserver.island.Islands.isIsland(l) || com.aidan.skyserver.expedition.Expedition.isExpedition(l)
                 || com.aidan.skyserver.expedition.EndExpedition.isEnd(l) // 5.18
                 || com.aidan.skyserver.expedition.AncientCity.isCity(l) // 5.19
-                || com.aidan.skyserver.expedition.SunkenMonument.isSunken(l); // 5.20
+                || com.aidan.skyserver.expedition.SunkenMonument.isSunken(l) // 5.20
+                || com.aidan.skyserver.expedition.Stormreach.isStorm(l) || com.aidan.skyserver.expedition.Siege.isSiege(l); // 5.28
     }
 
     /** Survival is on hold for now (Sky Island is the main mode). Set to true to open it again. */

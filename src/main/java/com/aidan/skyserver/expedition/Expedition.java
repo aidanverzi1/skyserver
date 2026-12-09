@@ -323,6 +323,8 @@ public final class Expedition {
         TripSafety.init();     // 5.27: refunds for trips lost in a server crash
         AncientCity.init();    // 5.19: the Ancient City Expedition (registered before Lobby, like the End)
         SunkenMonument.init(); // 5.20: the Sunken Monument Expedition
+        Stormreach.init();     // 5.28: the Stormreach flight expedition
+        Siege.init();          // 5.28: the Hollowmere Siege (tower defence)
         com.aidan.skyserver.island.WrenRoom.init(); // 5.20: Captain Wren's ship room (before Islands' own handlers)
         // Fresh Nether every start: delete the expedition world before it loads.
         ServerLifecycleEvents.SERVER_STARTING.register(s -> Safe.run("expedition wipe", () -> { try { wipe(s); } catch (java.io.IOException e) { Skyserver.LOGGER.warn("Couldn't wipe the Nether Expedition world: {}", e.toString()); } }));
@@ -547,7 +549,8 @@ public final class Expedition {
         public int run(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> c)
                 throws com.mojang.brigadier.exceptions.CommandSyntaxException {
             ServerPlayer p = c.getSource().getPlayer();
-            if (p != null && (isExpedition(p.level()) || EndExpedition.isEnd(p.level()) || AncientCity.isCity(p.level()) || SunkenMonument.isSunken(p.level()))) {
+            if (p != null && (isExpedition(p.level()) || EndExpedition.isEnd(p.level()) || AncientCity.isCity(p.level()) || SunkenMonument.isSunken(p.level())
+                    || Stormreach.isStorm(p.level()) || Siege.isSiege(p.level()))) { // 5.28
                 c.getSource().sendFailure(Component.literal("You're on an expedition! Talk to Captain Wren to go home."));
                 return 0;
             }

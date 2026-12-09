@@ -113,6 +113,12 @@ public final class Guide {
                     "§l/is shiproom§r go there", "§l/is shiproom place§r", "put / move it (stand", "at the door, face", "the ship). Tribute", "Chests + the desk."},
             {"§b§lSunken Monument§r", "", "Fare = farm items in", "the Tribute Chests.", "All underwater! Air:", "§dvents§r (few puffs).", "Touch the §lTide Seals",
                     "in order. Then push", "Wren's bell (only air", "down deep) and beat", "the Tidemother!", "§a$7.5k §e$15k §c$25k §4$45k"},
+            {"§f§lStormreach§r", "", "§lWren§r -> Stormreach.", "§a$4k §e$8k §c$16k §4$30k§0", "+ your own rockets.", "Chestplate = glider!",
+                    "Open every §bStorm", "§bVault§0, then beat the", "§lTempest Warden§r.", "Lightning: keep moving", "or stand by a rod.",
+                    "Fall = fished out", "(-health, -time).", "§dElytra§0 only here!"},
+            {"§6§lHollowmere Siege§r", "", "§lWren§r -> Siege.", "§a$7.5k §e$15k §c$30k §4$55k", "Build towers on the", "stone pads, traps from",
+                    "the §aQuartermaster§0.", "Keep raiders off the", "§6Hearth§0. Ring its bell", "to call waves early.",
+                    "Main prize: a §eTotem§0", "(3 marks = a sure one)", "Sneak on §egold pads§0", "to climb out."},
             {"§3§lCity Cash§r", "", "Earned escaping the", "Ancient City. Spend it", "at §lOld Ves§r in Wren's", "ship room: gear,",
                     "books, discs, trims.", "§l/cc§r your balance", "Weekly requests and", "a 25%-off find.", "Pays for City trips:", "§b1k 2k 4k 8k CC", ""},
             {"§e§lYour chicken§r", "", "Comes with your island.", "§l/pet§r its menu", "§l/pet call§r  §l/pet away§r", "§l/pet name <name>§r", "",
@@ -190,6 +196,8 @@ public final class Guide {
         if (!anyStamp(id, "nether_")) trip = "Try an §cEasy Nether§0 trip with Wren ($5k).";
         else if (!anyStamp(id, "city_")) trip = "Try the §3Ancient City§0 - no fighting, just stay quiet.";
         else if (!anyStamp(id, "sunken_")) trip = "Try the §bSunken Monument§0 - paid in farm items.";
+        else if (!anyStamp(id, "siege_")) trip = "Try the §6Hollowmere Siege§0 - towers, traps and a Totem.";
+        else if (!anyStamp(id, "storm_")) trip = "Try §fStormreach§0 - fly the storm (the only elytra!).";
         else if (!Charts.has(id, "end_10")) trip = "In full netherite? Try the §5End§0 (wave 10).";
         else trip = "Fill §6Wren's Charts§0: " + Charts.count(id) + " stamps so far (§l/charts§r).";
         l.add(trip);

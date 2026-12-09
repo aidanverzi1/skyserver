@@ -141,7 +141,7 @@ public final class IslandQuests {
             new Step(Kind.CHART, "nether_2,nether_3", 1, "Clear a Hard or Nightmare Nether Expedition.",
                     "A Hard Nether! The piglins tell stories about you now.", 15_000, 700, 2), // 5.27
             new Step(Kind.COUNT, "course_extreme", 10, "Finish the Void Gauntlet (extreme course) 10 times.", "Ten times! You must have wings.", 20_000, 800, -1),
-            new Step(Kind.COUNT, "expedition_win+city_win+sunken_win", 10, "Clear 10 expeditions (Nether, Ancient City or Sunken Monument).",
+            new Step(Kind.COUNT, "expedition_win+city_win+sunken_win+storm_win+siege_win", 10, "Clear 10 expeditions (Nether, Ancient City, Sunken Monument, Stormreach or the Siege).",
                     "Ten voyages! My old charts are full of your name.", 15_000, 700, -1), // 5.27: was 50 Spleef wins
             new Step(Kind.COUNT, "duel_win", 50, "Win 50 duels.", "The Duel Arena should name a pit after you.", 15_000, 700, 2),
             new Step(Kind.COUNT, "daily_quest", 30, "Complete 30 daily quests.", "Steady work, every day. That's how legends are made.", 15_000, 700, -1),

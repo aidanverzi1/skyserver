@@ -36,7 +36,7 @@ import net.minecraft.world.level.Level;
 import java.util.*;
 
 /**
- * 5.25: OP TEST TRIPS for every expedition - /ss test <nether|end|city|sunken> [easy|normal|hard|nightmare] [player] [player] [player]
+ * 5.25: OP TEST TRIPS for every expedition - /ss test <nether|end|city|sunken|storm|siege> [easy|normal|hard|nightmare] [player] [player] [player]
  * (no players = the op alone; the End has no difficulty, the word is ignored there).
  *
  *  - Every test player must be on the island world. Their island inventory, XP and the rest are SAVED (to
@@ -53,7 +53,7 @@ public final class ExpeditionTest {
     private ExpeditionTest() {}
 
     static final String FILE = "expedition-tests.json";
-    static final String[] KINDS = {"nether", "end", "city", "sunken"};
+    static final String[] KINDS = {"nether", "end", "city", "sunken", "storm", "siege"};
     static final String[] DIFFS = {"easy", "normal", "hard", "nightmare"};
 
     private static final class T {
@@ -111,7 +111,7 @@ public final class ExpeditionTest {
                         return 0;
                     }
                     if (!Islands.isIsland(p.level())) {
-                        c.getSource().sendFailure(Component.literal(p.getName().getString() + " must be on the island world first (end their trip: /sunken admin end, /city admin end, /endexp admin end, /expedition admin endall)."));
+                        c.getSource().sendFailure(Component.literal(p.getName().getString() + " must be on the island world first (end their trip: /sunken admin end, /city admin end, /endexp admin end, /expedition admin endall, /storm admin end, /siege admin end)."));
                         return 0;
                     }
                     restore(p);
@@ -128,7 +128,7 @@ public final class ExpeditionTest {
         CommandSourceStack src = c.getSource();
         String kind = StringArgumentType.getString(c, "expedition").toLowerCase(Locale.ROOT);
         if (!Arrays.asList(KINDS).contains(kind)) {
-            src.sendFailure(Component.literal("Unknown expedition '" + kind + "'. Use nether, end, city or sunken."));
+            src.sendFailure(Component.literal("Unknown expedition '" + kind + "'. Use nether, end, city, sunken, storm or siege."));
             return 0;
         }
         int d = switch (diffWord.toLowerCase(Locale.ROOT)) {
@@ -160,7 +160,13 @@ public final class ExpeditionTest {
     }
 
     private static String what(String kind, int d) {
-        return kind.equals("end") ? "End Expedition" : DIFFS[d] + " " + (kind.equals("nether") ? "Nether Expedition" : kind.equals("city") ? "Ancient City" : "Sunken Monument");
+        return kind.equals("end") ? "End Expedition" : DIFFS[d] + " " + switch (kind) {
+            case "nether" -> "Nether Expedition";
+            case "city" -> "Ancient City";
+            case "storm" -> "Stormreach";
+            case "siege" -> "Hollowmere Siege";
+            default -> "Sunken Monument";
+        };
     }
 
     /**
@@ -181,6 +187,8 @@ public final class ExpeditionTest {
                 case "nether" -> Expedition.startTest(crew, d);
                 case "end" -> EndExpedition.startTest(crew);
                 case "city" -> AncientCity.startTest(crew, d);
+                case "storm" -> Stormreach.startTest(crew, d);
+                case "siege" -> Siege.startTest(crew, d);
                 default -> SunkenMonument.startTest(crew, d);
             };
         } catch (RuntimeException e) {
@@ -204,7 +212,7 @@ public final class ExpeditionTest {
     }
 
     private static boolean onAnyTrip(UUID id) {
-        return Expedition.onTrip(id) || EndExpedition.onTrip(id) || AncientCity.onTrip(id) || SunkenMonument.onTrip(id);
+        return Expedition.onTrip(id) || EndExpedition.onTrip(id) || AncientCity.onTrip(id) || SunkenMonument.onTrip(id) || Stormreach.onTrip(id) || Siege.onTrip(id);
     }
 
     private static boolean onTrip(String kind, UUID id) {
@@ -212,6 +220,8 @@ public final class ExpeditionTest {
             case "nether" -> Expedition.onTrip(id);
             case "end" -> EndExpedition.onTrip(id);
             case "city" -> AncientCity.onTrip(id);
+            case "storm" -> Stormreach.onTrip(id);
+            case "siege" -> Siege.onTrip(id);
             default -> SunkenMonument.onTrip(id);
         };
     }
@@ -222,6 +232,8 @@ public final class ExpeditionTest {
         if (EndExpedition.isEnd(l)) return "end";
         if (AncientCity.isCity(l)) return "city";
         if (SunkenMonument.isSunken(l)) return "sunken";
+        if (Stormreach.isStorm(l)) return "storm";
+        if (Siege.isSiege(l)) return "siege";
         return null;
     }
 
@@ -437,6 +449,36 @@ public final class ExpeditionTest {
                 items.add(new ItemStack(Items.DIAMOND_PICKAXE));
                 items.add(new ItemStack(Items.GOLDEN_APPLE, 3));
                 items.add(new ItemStack(Items.COOKED_BEEF, 16));
+            }
+            case "storm" -> { // 5.28: what a Stormreach flier should bring
+                boolean nh = d >= 2;
+                armor = armor(l, nh, new int[]{3, 4, 4, 4}[d], 4);
+                ItemStack sword = ench(l, new ItemStack(nh ? Items.NETHERITE_SWORD : Items.DIAMOND_SWORD), Enchantments.SHARPNESS, new int[]{3, 4, 5, 5}[d]);
+                ench(l, sword, Enchantments.UNBREAKING, 3);
+                items.add(sword);
+                items.add(bow(l, new int[]{3, 4, 5, 5}[d], 1));
+                items.add(new ItemStack(Items.FIREWORK_ROCKET, Stormreach.ROCKET_CAP[d]));
+                items.add(new ItemStack(Items.WIND_CHARGE, 8));
+                items.add(new ItemStack(Items.GOLDEN_APPLE, new int[]{5, 6, 8, 12}[d]));
+                stacks(items, Items.GOLDEN_CARROT, new int[]{48, 48, 64, 64}[d]);
+                stacks(items, Items.ARROW, 64);
+                stacks(items, Items.COBBLESTONE, 32);
+                items.add(new ItemStack(Items.DIAMOND_PICKAXE));
+            }
+            case "siege" -> { // 5.28: what a Hollowmere defender should bring
+                boolean nh = d >= 2;
+                armor = armor(l, nh, new int[]{3, 4, 4, 4}[d], 0);
+                ItemStack sword = ench(l, new ItemStack(nh ? Items.NETHERITE_SWORD : Items.DIAMOND_SWORD), Enchantments.SHARPNESS, new int[]{3, 4, 5, 5}[d]);
+                ench(l, sword, Enchantments.UNBREAKING, 3);
+                if (d >= 2) ench(l, sword, Enchantments.SWEEPING_EDGE, 3);
+                items.add(sword);
+                items.add(bow(l, new int[]{3, 4, 5, 5}[d], 1));
+                items.add(new ItemStack(Items.GOLDEN_APPLE, new int[]{6, 8, 12, 16}[d]));
+                if (d >= 2) items.add(new ItemStack(Items.ENCHANTED_GOLDEN_APPLE, d == 2 ? 1 : 2));
+                stacks(items, Items.GOLDEN_CARROT, new int[]{48, 64, 64, 128}[d]);
+                stacks(items, Items.ARROW, 192);
+                stacks(items, Items.COBBLESTONE, 128);
+                items.add(new ItemStack(Items.DIAMOND_PICKAXE));
             }
             default -> { // sunken
                 armor = armor(l, false, new int[]{2, 3, 4, 4}[d], 0);

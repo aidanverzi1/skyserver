@@ -20,6 +20,8 @@ import java.util.*;
  *   End Expedition     - wave 10, wave 20, wave 30 (the End has no difficulties: its waves are the steps)
  *   Ancient City       - Easy, Normal, Hard, Nightmare (escape with the relic)
  *   Sunken Monument    - Easy, Normal, Hard, Nightmare (beat the Tidemother) - 5.20
+ *   Stormreach         - Easy, Normal, Hard, Nightmare (beat the Tempest Warden) - 5.28
+ *   Hollowmere Siege   - Easy, Normal, Hard, Nightmare (hold every wave) - 5.28
  *
  * A full chart gives the title "Wren's Cartographer" and a Legendary key, once. /charts shows yours.
  * Saved in config/skyserver/charts.json.
@@ -36,7 +38,12 @@ public final class Charts {
             {"city_0", "§3Ancient City", "§aEasy"}, {"city_1", "§3Ancient City", "§eNormal"},
             {"city_2", "§3Ancient City", "§cHard"}, {"city_3", "§3Ancient City", "§4Nightmare"},
             {"sunken_0", "§bSunken Monument", "§aEasy"}, {"sunken_1", "§bSunken Monument", "§eNormal"},
-            {"sunken_2", "§bSunken Monument", "§cHard"}, {"sunken_3", "§bSunken Monument", "§4Nightmare"}};
+            {"sunken_2", "§bSunken Monument", "§cHard"}, {"sunken_3", "§bSunken Monument", "§4Nightmare"},
+            // 5.28
+            {"storm_0", "§fStormreach", "§aEasy"}, {"storm_1", "§fStormreach", "§eNormal"},
+            {"storm_2", "§fStormreach", "§cHard"}, {"storm_3", "§fStormreach", "§4Nightmare"},
+            {"siege_0", "§6Hollowmere Siege", "§aEasy"}, {"siege_1", "§6Hollowmere Siege", "§eNormal"},
+            {"siege_2", "§6Hollowmere Siege", "§cHard"}, {"siege_3", "§6Hollowmere Siege", "§4Nightmare"}};
     private static final Map<UUID, Set<String>> DATA = new HashMap<>();
     private static final Set<UUID> REWARDED = new HashSet<>();
     private static boolean loaded = false;
@@ -55,7 +62,7 @@ public final class Charts {
         for (String[] s : STAMPS) if (s[0].equals(id)) label = s[1] + " §7- " + s[2];
         if (label == null) return;
         // 5.24: every expedition clear (Nether / Sunken / Ancient City escape / End waves 10-30) - the first one each day gives a Little Treat
-        if (id.startsWith("nether_") || id.startsWith("end_") || id.startsWith("city_") || id.startsWith("sunken_"))
+        if (id.startsWith("nether_") || id.startsWith("end_") || id.startsWith("city_") || id.startsWith("sunken_") || id.startsWith("storm_") || id.startsWith("siege_"))
             com.aidan.skyserver.Safe.run("clear treat", () -> com.aidan.skyserver.pet.PetItems.clearTreat(p));
         Set<String> mine = DATA.computeIfAbsent(p.getUUID(), k -> new HashSet<>());
         if (!mine.add(id)) return;

@@ -28,7 +28,7 @@ import java.util.*;
  * every one of them becomes a refund, paid the next time that player joins (chat message from Captain Wren).
  * Their inventory is whatever the last world save had (they land in the lobby as usual, island stuff kept).
  *
- * Test trips never record anything (nothing is paid). Kinds: "nether", "end", "city", "sunken".
+ * Test trips never record anything (nothing is paid). Kinds: "nether", "end", "city", "sunken", 5.28 "storm", "siege".
  */
 public final class TripSafety {
     private TripSafety() {}
@@ -209,6 +209,8 @@ public final class TripSafety {
             case "end" -> "End Expedition";
             case "city" -> "Ancient City";
             case "sunken" -> "Sunken Monument";
+            case "storm" -> "Stormreach";
+            case "siege" -> "Hollowmere Siege";
             default -> "expedition";
         };
     }

@@ -224,6 +224,7 @@ public final class Loot {
                 token(6, "§9Rare cosmetic", "cosmetic:1", Items.NAME_TAG),
                 token(6, "§cEasy Nether Expedition Ticket", "ticket:0", Items.MAP),
                 token(4, "§3Easy Ancient City Ticket", "cityticket:0", Items.SCULK), token(4, "§bEasy Sunken Monument Ticket", "sunkenticket:0", Items.PRISMARINE_SHARD), // 5.24c
+                token(3, "§fEasy Stormreach Ticket", "stormticket:0", Items.FEATHER), token(3, "§6Easy Hollowmere Siege Ticket", "siegeticket:0", Items.CROSSBOW), // 5.28
                 keys(3, 3, 1), keys(5, 1, 2)));
         // ---- Epic ($25,000) ---- (5.18: armour + an extra-level book; End ticket instead of the Elytra; no Shulker Box)
         TABLES.add(onePercent(table(
@@ -238,6 +239,7 @@ public final class Loot {
                 token(6, "§9Rare cosmetic", "cosmetic:1", Items.NAME_TAG),
                 token(5, "§eNormal Nether Expedition Ticket", "ticket:1", Items.MAP), // 5.24c: Epic = Normal tickets (was Hard)
                 token(4, "§3Normal Ancient City Ticket", "cityticket:1", Items.SCULK), token(4, "§bNormal Sunken Monument Ticket", "sunkenticket:1", Items.PRISMARINE_SHARD),
+                token(3, "§fNormal Stormreach Ticket", "stormticket:1", Items.FEATHER), token(3, "§6Normal Hollowmere Siege Ticket", "siegeticket:1", Items.CROSSBOW), // 5.28
                 token(5, "§660 min +50% Money Booster", "booster:money:60:50", Items.GOLD_INGOT),
                 keys(2, 4, 1), keys(5, 2, 2)), item(1, "§eFeather Plate §7(chicken armour)", s -> com.aidan.skyserver.pet.PetItems.featherPlate()))); // 5.24: exactly 1%
         // ---- Legendary ($60,000) ---- (the only chest with monster spawners; 5.18: netherite armour + a top-level book)
@@ -257,6 +259,8 @@ public final class Loot {
                 token(3, "§cHard Nether Expedition Ticket", "ticket:2", Items.MAP), token(2, "§4Nightmare Nether Expedition Ticket", "ticket:3", Items.MAP), // 5.24c
                 token(3, "§3Hard Ancient City Ticket", "cityticket:2", Items.SCULK), token(2, "§3Nightmare Ancient City Ticket", "cityticket:3", Items.SCULK),
                 token(3, "§bHard Sunken Monument Ticket", "sunkenticket:2", Items.PRISMARINE_SHARD), token(2, "§bNightmare Sunken Monument Ticket", "sunkenticket:3", Items.PRISMARINE_SHARD),
+                token(3, "§fHard Stormreach Ticket", "stormticket:2", Items.FEATHER), token(1, "§fNightmare Stormreach Ticket", "stormticket:3", Items.FEATHER), // 5.28 (Nightmare = a sure elytra, so rarer)
+                token(3, "§6Hard Hollowmere Siege Ticket", "siegeticket:2", Items.CROSSBOW), token(2, "§6Nightmare Hollowmere Siege Ticket", "siegeticket:3", Items.CROSSBOW), // 5.28
                 item(4, "Longbow (3.5s full-charge beam)", Longbow::create),
                 item(4, "Fire Wand (fireball launcher)", s -> FireWand.create()),
                 keys(4, 3, 2)), item(1, "§6Gilded Feather Plate §7(chicken armour)", s -> com.aidan.skyserver.pet.PetItems.gildedPlate()))); // 5.24: exactly 1%

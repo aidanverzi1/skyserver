@@ -30,6 +30,9 @@ public final class Tokens {
     /** 5.24c: free-trip tickets for the Ancient City and the Sunken Monument, one per difficulty. */
     public static final String[] CITY_TICKET = {"ticket_city_0", "ticket_city_1", "ticket_city_2", "ticket_city_3"};
     public static final String[] SUNKEN_TICKET = {"ticket_sunken_0", "ticket_sunken_1", "ticket_sunken_2", "ticket_sunken_3"};
+    /** 5.28: free-trip tickets for Stormreach and the Hollowmere Siege, one per difficulty. */
+    public static final String[] STORM_TICKET = {"ticket_storm_0", "ticket_storm_1", "ticket_storm_2", "ticket_storm_3"};
+    public static final String[] SIEGE_TICKET = {"ticket_siege_0", "ticket_siege_1", "ticket_siege_2", "ticket_siege_3"};
 
     private static final Map<UUID, Map<String, Integer>> DATA = new HashMap<>();
     private static boolean loaded = false;
@@ -138,6 +141,16 @@ public final class Tokens {
                 int d = Integer.parseInt(t[1]);
                 add(p.getUUID(), SUNKEN_TICKET[d], 1);
                 return "§b" + DIFF_NAMES[d] + " Sunken Monument Ticket §7(a free trip - Wren uses it instead of the farm-item fare)";
+            }
+            case "stormticket" -> { // 5.28
+                int d = Integer.parseInt(t[1]);
+                add(p.getUUID(), STORM_TICKET[d], 1);
+                return "§f" + DIFF_NAMES[d] + " Stormreach Ticket §7(a free trip - Wren uses it instead of the fare; bring your rockets)";
+            }
+            case "siegeticket" -> { // 5.28
+                int d = Integer.parseInt(t[1]);
+                add(p.getUUID(), SIEGE_TICKET[d], 1);
+                return "§6" + DIFF_NAMES[d] + " Hollowmere Siege Ticket §7(a free trip - Wren uses it instead of the fare)";
             }
             case "passxp" -> {
                 int n = Integer.parseInt(t[1]);

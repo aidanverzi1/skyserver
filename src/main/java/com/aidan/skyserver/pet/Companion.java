@@ -69,6 +69,7 @@ import java.util.UUID;
  * or duplicated. Every new island comes with one; /ss givechicken gives existing players theirs.
  *
  *  - Fights with you on the Nether, End and Sunken Monument expeditions. Stays home in the Ancient City.
+ *  - 5.28: fights in the Hollowmere Siege too; stays home on Stormreach (chickens can't fly).
  *    Follows you (no fighting) in the lobby and on islands. Never in minigames or duels.
  *  - 680 health (a pool of its own, the same on every difficulty; /ss chicken hp to tune). Pecks 1 heart every
  *    1.5 s. Distracts ONE monster at a time (the one nearest you) and only that monster can hurt it - nothing
@@ -248,7 +249,9 @@ public final class Companion {
     static Zone zone(ServerPlayer p) {
         if (p.isSpectator() || !p.isAlive()) return Zone.HOME;
         Level l = p.level();
-        if (Expedition.isExpedition(l) || EndExpedition.isEnd(l) || SunkenMonument.isSunken(l)) return Zone.FIGHT;
+        if (Expedition.isExpedition(l) || EndExpedition.isEnd(l) || SunkenMonument.isSunken(l)
+                || com.aidan.skyserver.expedition.Siege.isSiege(l)) return Zone.FIGHT; // 5.28: fights in the Siege too
+        if (com.aidan.skyserver.expedition.Stormreach.isStorm(l)) return Zone.HOME; // 5.28: chickens can't fly
         if (AncientCity.isCity(l)) return Zone.HOME; // stays home in the Ancient City (for now)
         if (Islands.isIsland(l)) return Zone.FOLLOW;
         if (Lobby.isLobby(l) && !Duels.inDuel(p.getUUID())) return Zone.FOLLOW;
@@ -623,7 +626,7 @@ public final class Companion {
                     pet.armor.isEmpty() ? "§7Right-click your chicken with a" : "§7Wearing: " + PetItems.armorName(pet.armor),
                     pet.armor.isEmpty() ? "§7Feather Plate to put it on." : "§eClick to take it off §8(keeps its durability)"));
             box.setItem(22, Stacks.named(new ItemStack(Items.BOOK), "§fHow it works",
-                    "§7Fights with you: §fNether, End, Sunken", "§7Stays home: §fAncient City, games, duels",
+                    "§7Fights with you: §fNether, End, Sunken, Siege", "§7Stays home: §fAncient City, Stormreach, games",
                     "§7Keeps §fone §7monster busy (the one nearest", "§7you). Pecks 1 heart every 1.5 s.",
                     "§dLittle Treat§7: downed -> 75% (2 a day:", "§7daily quests + first expedition clear)",
                     "§aLittle Snack§7: +10% health (grown on", "§7Snack Planters - §e/is §7menu)", "§715 min on your island: downed -> full"));

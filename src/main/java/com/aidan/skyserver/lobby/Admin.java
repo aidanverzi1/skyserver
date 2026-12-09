@@ -83,7 +83,7 @@ public final class Admin {
                                 .executes(c -> { Events.startTournament(c.getSource().getServer(), IntegerArgumentType.getInteger(c, "minutes")); return 1; }))))));
     }
 
-    /** 5.24c: /ss ticket <player> <nether|end|city|sunken> [easy|normal|hard|nightmare] - a free trip, online or offline. */
+    /** 5.24c (5.28: storm, siege): /ss ticket <player> <nether|end|city|sunken|storm|siege> [easy|normal|hard|nightmare] - a free trip, online or offline. */
     private static int giveTicket(CommandContext<CommandSourceStack> c, String diff) {
         CommandSourceStack s = c.getSource();
         String name = StringArgumentType.getString(c, "player");
@@ -105,8 +105,10 @@ public final class Admin {
             case "end" -> { token = Tokens.END_TICKET; label = "End Expedition"; }
             case "city", "ancient", "ancientcity" -> { token = Tokens.CITY_TICKET[d]; label = Tokens.DIFF_NAMES[d] + " Ancient City"; }
             case "sunken", "monument" -> { token = Tokens.SUNKEN_TICKET[d]; label = Tokens.DIFF_NAMES[d] + " Sunken Monument"; }
+            case "storm", "stormreach" -> { token = Tokens.STORM_TICKET[d]; label = Tokens.DIFF_NAMES[d] + " Stormreach"; } // 5.28
+            case "siege", "hollowmere" -> { token = Tokens.SIEGE_TICKET[d]; label = Tokens.DIFF_NAMES[d] + " Hollowmere Siege"; } // 5.28
             default -> {
-                say(s, "§cExpedition: nether, end, city or sunken.");
+                say(s, "§cExpedition: nether, end, city, sunken, storm or siege.");
                 return 0;
             }
         }
@@ -138,7 +140,7 @@ public final class Admin {
         say(s, "§e/ss event doublexp <hours> §7| §e/ss event spleef <minutes>");
         say(s, "§e/ss mod add <player> §7| §e/ss mod remove <player> §7| §e/ss mod list §7- moderators (they use §e/mod§7)");
         say(s, "§e/ss givechicken <player|all> §7- 5.24: give island chickens (one each)");
-        say(s, "§e/ss ticket <player> <nether|end|city|sunken> [easy|normal|hard|nightmare] §7- a free trip");
+        say(s, "§e/ss ticket <player> <nether|end|city|sunken|storm|siege> [easy|normal|hard|nightmare] §7- a free trip");
         say(s, "§e/ss chicken hp <n> §7| §e/ss chicken item <player> <treat|snack|plant|egg|feather|gilded> [n] §7| §e/ss henparty");
     }
 
